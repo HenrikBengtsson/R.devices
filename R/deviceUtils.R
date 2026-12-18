@@ -993,3 +993,33 @@ devAll <- local({
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # END: Local functions
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+
+## Finds the device type, e.g. "png", whose device function is 'fcn'.
+## Returns NULL if no match.  Primary device functions are scanned first.
+.devFunctionToType <- function(fcn) {
+  all <- devAll()
+  getFcn <- function(spec) {
+    parts <- strsplit(spec, split="::", fixed=TRUE)[[1L]]
+    if (length(parts) > 1L) {
+      # Only consider already loaded packages, e.g. Cairo
+      if (!is.element(parts[1L], loadedNamespaces())) return(NULL)
+      envir <- getNamespace(parts[1L])
+      parts <- parts[-1L]
+    } else {
+      envir <- environment(devAll)
+    }
+    tryCatch(get(parts[1L], envir=envir, mode="function", inherits=TRUE), error=function(ex) NULL)
+  }
+  for (pass in 1:2) {
+    for (type in names(all)) {
+      specs <- all[[type]]
+      specs <- if (pass == 1L) specs[1L] else specs[-1L]
+      for (spec in specs[!is.na(specs)]) {
+        f <- getFcn(spec)
+        if (!is.null(f) && identical(f, fcn)) return(type)
+      }
+    }
+  }
+  NULL
+}

@@ -137,6 +137,10 @@ stopifnot(identical(pngDim(res$pathname), c(400L, 300L)))
 res <- devEval("png", name="explicit", path=path, aspectRatio=NULL, width=8, { plot(1:10) })
 stopifnot(identical(pngDim(res$pathname), c(800L, 300L)))
 
+## ...also when the device is specified as a function
+res <- devEval(grDevices::png, name="fcn", path=path, aspectRatio=NULL, { plot(1:10) })
+stopifnot(identical(pngDim(res$pathname), c(400L, 300L)))
+
 devOptions("png", reset=TRUE)
 unlink(path, recursive=TRUE)
 

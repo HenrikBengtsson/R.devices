@@ -208,10 +208,11 @@ devNew <- function(type=getOption("device"), ..., scale=1, aspectRatio=1, par=NU
   # argument twice, only options that are formal arguments of the device
   # function, but not '...', are passed.  (Issue #4)
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  if (is.character(type)) {
-    optsT <- getOption("devOptions", list())[[type]]
+  typeName <- if (is.function(type)) .devFunctionToType(type) else type
+  if (!is.null(typeName)) {
+    optsT <- getOption("devOptions", list())[[typeName]]
     if (length(optsT) > 0L) {
-      fcn <- tryCatch(get(type, mode="function", inherits=TRUE), error=function(ex) NULL)
+      fcn <- if (is.function(type)) type else tryCatch(get(type, mode="function", inherits=TRUE), error=function(ex) NULL)
       if (!is.null(fcn)) {
         formalNames <- setdiff(names(formals(fcn)), c("...", "file", "filename"))
         names <- setdiff(intersect(names(optsT), formalNames), names(args))
