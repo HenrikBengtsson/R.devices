@@ -1,6 +1,14 @@
 # Version (development version)
 
- * ...
+## New Features
+
+ * Add argument `rootPath` to `devEval()`, and thus also `toPNG()` etc.
+   If specified, image files are written to `file.path(rootPath, path)`,
+   while the pathname of the returned product remains relative to
+   `rootPath`, i.e. `file.path(path, filename)`.  This makes it possible
+   to use the output as-is in, for instance, Shiny apps where images
+   must be stored under `www/`.  The default can be set via
+   `devOptions("*", rootPath = "www")`.
 
 
 # Version 2.17.4 [2026-05-06]

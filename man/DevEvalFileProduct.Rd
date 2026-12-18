@@ -38,12 +38,16 @@ extends \link[R.devices]{DevEvalProduct}\cr
 }
 
 \usage{
-DevEvalFileProduct(filename=NULL, path=NULL, ...)
+DevEvalFileProduct(filename=NULL, path=NULL, rootPath=NULL, ...)
 }
 
 \arguments{
   \item{filename, path}{The filename and the optional path of the image
    file product.}
+  \item{rootPath}{An optional root directory that \code{path} is relative
+   to.  If specified, the image file is located at
+   \code{file.path(rootPath, path, filename)}, whereas the reported
+   pathname is \code{file.path(path, filename)}.}
   \item{...}{Additional arguments passed to \code{\link{DevEvalProduct}}.}
 }
 

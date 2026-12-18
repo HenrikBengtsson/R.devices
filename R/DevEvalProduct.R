@@ -218,6 +218,10 @@ setMethodS3("getType", "DevEvalProduct", function(this, ...) {
 # \arguments{
 #   \item{filename, path}{The filename and the optional path of the image
 #    file product.}
+#   \item{rootPath}{An optional root directory that \code{path} is relative
+#    to.  If specified, the image file is located at
+#    \code{file.path(rootPath, path, filename)}, whereas the reported
+#    pathname is \code{file.path(path, filename)}.}
 #   \item{...}{Additional arguments passed to @see "DevEvalProduct".}
 # }
 #
@@ -244,7 +248,7 @@ setMethodS3("getType", "DevEvalProduct", function(this, ...) {
 #
 # @keyword internal
 #*/###########################################################################
-setConstructorS3("DevEvalFileProduct", function(filename=NULL, path=NULL, ...) {
+setConstructorS3("DevEvalFileProduct", function(filename=NULL, path=NULL, rootPath=NULL, ...) {
   if (!is.null(filename)) {
     pathname <- Arguments$getReadablePathname(filename, path=path, mustExist=FALSE)
     path <- dirname(pathname)
@@ -254,6 +258,9 @@ setConstructorS3("DevEvalFileProduct", function(filename=NULL, path=NULL, ...) {
   }
 
   this <- extend(DevEvalProduct(pathname, ...), "DevEvalFileProduct")
+  if (length(rootPath) > 0L && !is.na(rootPath) && nzchar(rootPath)) {
+    attr(this, "rootPath") <- rootPath
+  }
 
   # Infer 'type' from pathname?
   type <- getType(this)
@@ -317,13 +324,28 @@ setMethodS3("getFullname", "DevEvalFileProduct", function(this, ...) {
 setMethodS3("getPathname", "DevEvalFileProduct", function(this, relative=TRUE, ...) {
   pathname <- as.character(unclass(this), ...)
   if (is_nullfile(pathname)) return(pathname)
-  if (relative) {
-    pathname <- getRelativePath(pathname)
-  } else {
-    pathname <- getAbsolutePath(pathname)
+  rootPath <- attr(this, "rootPath")
+  if (is.null(rootPath)) {
+    if (relative) {
+      pathname <- getRelativePath(pathname)
+    } else {
+      pathname <- getAbsolutePath(pathname)
+    }
+  } else if (!relative) {
+    ## The stored pathname is relative to 'rootPath'
+    pathname <- getAbsolutePath(file.path(rootPath, pathname))
   }
   pathname
 })
+
+## The location of the file on the file system, which differs from
+## the reported pathname if 'rootPath' is used
+.getFilePathname <- function(this) {
+  pathname <- as.character(unclass(this))
+  rootPath <- attr(this, "rootPath")
+  if (is.null(rootPath) || is_nullfile(pathname)) return(pathname)
+  file.path(rootPath, pathname)
+}
 
 setMethodS3("getFilename", "DevEvalFileProduct", function(this, ...) {
   basename(getPathname(this, ...))
@@ -339,7 +361,7 @@ setMethodS3("getExtension", "DevEvalFileProduct", function(this, ...) {
 }, private=TRUE)
 
 setMethodS3("view", "DevEvalFileProduct", function(object, ...) {
-  pathname <- object
+  pathname <- .getFilePathname(object)
 
   # WORKAROUND: browseURL('foo/bar.html', browser=NULL), which in turn
   # calls shell.exec('foo/bar.html'), does not work on Windows, because
@@ -445,14 +467,14 @@ setMethodS3("getMime", "DevEvalFileProduct", function(this, ...) {
 # }
 #*/#########################################################################
 setMethodS3("getDataURI", "DevEvalFileProduct", function(this, mime=getMimeType(this), ...) {
-  dataURI(file=getPathname(this), mime=mime, encoding="base64")
+  dataURI(file=getPathname(this, relative=FALSE), mime=mime, encoding="base64")
 })
 
 setMethodS3("getData", "DevEvalFileProduct", function(this, mode=c("character", "raw"), ...) {
   # Argument 'mode':
   mode <- match.arg(mode)
 
-  pathname <- this
+  pathname <- .getFilePathname(this)
   size <- file.info(pathname)$size
   if (mode == "character") {
     res <- readChar(con=pathname, nchars=size)

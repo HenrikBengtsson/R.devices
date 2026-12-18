@@ -29,6 +29,12 @@
 #    By default, it is composed of arguments \code{name}, \code{tags},
 #    \code{sep}, and \code{ext}.  See also below.}
 #   \item{path}{The directory where then image should be saved, if any.}
+#   \item{rootPath}{An optional root directory that \code{path} is relative
+#     to.  The image file is written to \code{file.path(rootPath, path)},
+#     but the pathname of the returned product remains relative to
+#     \code{rootPath}, i.e. it is \code{file.path(path, filename)}.
+#     This is useful when the image should be referred to by a relative
+#     URL, e.g. images in a Shiny app's \file{www/} directory.}
 #   \item{field}{An optional @character string specifying a specific
 #     field of the named result @list to be returned.}
 #   \item{onIncomplete}{A @character string specifying what to do with
@@ -75,7 +81,7 @@
 # @keyword device
 # @keyword utilities
 #*/###########################################################################
-devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL, envir=parent.frame(), name=NULL, tags=NULL, sep=getDevOption(type, "sep", default=","), ..., ext=NULL, filename=NULL, path=getDevOption(type, "path", default="figures"), field=getDevOption(type, name="field"), onIncomplete=c("remove", "rename", "keep"), force=getDevOption(type, "force", default=TRUE), which=dev.cur(), .exprAsIs=FALSE, .allowUnknownArgs=FALSE) {
+devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL, envir=parent.frame(), name=NULL, tags=NULL, sep=getDevOption(type, "sep", default=","), ..., ext=NULL, filename=NULL, path=getDevOption(type, "path", default="figures"), rootPath=getDevOption(type, "rootPath", default=NULL), field=getDevOption(type, name="field"), onIncomplete=c("remove", "rename", "keep"), force=getDevOption(type, "force", default=TRUE), which=dev.cur(), .exprAsIs=FALSE, .allowUnknownArgs=FALSE) {
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   # Vectorized version
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -134,7 +140,7 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
     for (kk in seq_along(which)) {
       idx <- which[kk]
       devSet(idx)
-      res[[kk]] <- devEval(type=type, initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, field=field, onIncomplete=onIncomplete, force=force, which=idx, .allowUnknownArgs=TRUE)
+      res[[kk]] <- devEval(type=type, initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, rootPath=rootPath, field=field, onIncomplete=onIncomplete, force=force, which=idx, .allowUnknownArgs=TRUE)
     } # for (idx ...)
     names(res) <- names(which)
     return(res)
@@ -156,12 +162,12 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
 
       # Evaluate 'expr' once per graphics device
       res <- lapply(types, FUN=function(type) {
-        devEval(type=type, expr=expr, initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, field=field, onIncomplete=onIncomplete, force=force, .exprAsIs=TRUE, .allowUnknownArgs=TRUE)
+        devEval(type=type, expr=expr, initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, rootPath=rootPath, field=field, onIncomplete=onIncomplete, force=force, .exprAsIs=TRUE, .allowUnknownArgs=TRUE)
       })
     } else {
       # Evaluate 'expr' once per output device
       res <- lapply(types, FUN=function(type) {
-        devEval(type=type,            initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, field=field, onIncomplete=onIncomplete, force=force, which=which, .allowUnknownArgs=TRUE)
+        devEval(type=type,            initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, rootPath=rootPath, field=field, onIncomplete=onIncomplete, force=force, which=which, .allowUnknownArgs=TRUE)
       })
     } # if (hasExpr)
     names(res) <- types
@@ -200,7 +206,7 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
       # Evaluate 'expr' once per graphics device
       for (type in types) {
         tryCatch({
-          res <- devEval(type=type, expr=expr, initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, field=field, onIncomplete=onIncomplete, force=force, .exprAsIs=TRUE, .allowUnknownArgs=TRUE)
+          res <- devEval(type=type, expr=expr, initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, rootPath=rootPath, field=field, onIncomplete=onIncomplete, force=force, .exprAsIs=TRUE, .allowUnknownArgs=TRUE)
           attr(res, "type") <- type
           break
         }, error = function(ex) {
@@ -211,7 +217,7 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
       # Evaluate 'expr' once per output device
       for (type in types) {
         tryCatch({
-          res <- devEval(type=type,            initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, field=field, onIncomplete=onIncomplete, force=force, which=which, .allowUnknownArgs=TRUE)
+          res <- devEval(type=type,            initially=NULL, finally=NULL, envir=envir, name=nameOrg, tags=tags, sep=sep, ..., ext=ext, filename=filename, path=path, rootPath=rootPath, field=field, onIncomplete=onIncomplete, force=force, which=which, .allowUnknownArgs=TRUE)
           attr(res, "type") <- type
           break
         }, error = function(ex) {
@@ -299,7 +305,16 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
       if (is.null(filename)) {
         filename <- sprintf("%s.%s", fullname, ext)
       }
-      pathname <- Arguments$getWritablePathname(filename, path=path)
+      if (length(rootPath) > 0L && !is.na(rootPath) && nzchar(rootPath)) {
+        rootPath <- Arguments$getCharacter(rootPath, length=c(1L,1L))
+        fullpath <- if (is.null(path) || !nzchar(path)) rootPath else file.path(rootPath, path)
+        pathname <- Arguments$getWritablePathname(filename, path=fullpath)
+        ## Pathname reported in the product is relative to 'rootPath'
+        pathnameProduct <- if (is.null(path) || !nzchar(path)) filename else file.path(path, filename)
+      } else {
+        rootPath <- NULL
+        pathname <- Arguments$getWritablePathname(filename, path=path)
+      }
     }
   }
 
@@ -339,7 +354,11 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
   if (isInteractive) {
     res <- DevEvalProduct(fullname, type=type)
   } else {
-    res <- DevEvalFileProduct(pathname, type=type)
+    if (is.null(rootPath) || ext == "nulldev") {
+      res <- DevEvalFileProduct(pathname, type=type)
+    } else {
+      res <- DevEvalFileProduct(pathnameProduct, type=type, rootPath=rootPath)
+    }
   }
 
   done <- FALSE

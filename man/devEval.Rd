@@ -22,7 +22,8 @@
 devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
   envir=parent.frame(), name=NULL, tags=NULL, sep=getDevOption(type, "sep",
   default = ","), ..., ext=NULL, filename=NULL, path=getDevOption(type, "path",
-  default = "figures"), field=getDevOption(type, name = "field"),
+  default = "figures"), rootPath=getDevOption(type, "rootPath", default = NULL),
+  field=getDevOption(type, name = "field"),
   onIncomplete=c("remove", "rename", "keep"), force=getDevOption(type, "force",
   default = TRUE), which=dev.cur(), .exprAsIs=FALSE, .allowUnknownArgs=FALSE)
 }
@@ -45,6 +46,12 @@ devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
    By default, it is composed of arguments \code{name}, \code{tags},
    \code{sep}, and \code{ext}.  See also below.}
   \item{path}{The directory where then image should be saved, if any.}
+  \item{rootPath}{An optional root directory that \code{path} is relative
+    to.  The image file is written to \code{file.path(rootPath, path)},
+    but the pathname of the returned product remains relative to
+    \code{rootPath}, i.e. it is \code{file.path(path, filename)}.
+    This is useful when the image should be referred to by a relative
+    URL, e.g. images in a Shiny app's \file{www/} directory.}
   \item{field}{An optional \code{\link[base]{character}} string specifying a specific
     field of the named result \code{\link[base]{list}} to be returned.}
   \item{onIncomplete}{A \code{\link[base]{character}} string specifying what to do with
