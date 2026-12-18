@@ -18,7 +18,7 @@
 
 |package     |old    |new         |Δ  |
 |:-----------|:------|:-----------|:--|
-|R.devices   |2.17.4 |2.17.4-9004 |*  |
+|R.devices   |2.17.4 |2.17.4-9005 |*  |
 |base64enc   |0.1-6  |0.1-6       |   |
 |R.methodsS3 |1.8.2  |1.8.2       |   |
 |R.oo        |1.27.1 |1.27.1      |   |
@@ -26,20 +26,13 @@
 
 # Revdeps
 
-## Failed to check (1)
-
-|package |version |error |warning |note |
-|:-------|:-------|:-----|:-------|:----|
-|[BatChef](failures.md#batchef)|1.2.0   |2     |        |     |
-
-## All (15)
+## All (14)
 
 |package          |version |error |warning |note |
 |:----------------|:-------|:-----|:-------|:----|
 |aroma.affymetrix |3.2.3   |      |        |     |
 |aroma.core       |3.3.2   |      |        |     |
 |babel            |0.3-0   |      |        |     |
-|[BatChef](failures.md#batchef)|1.2.0   |2     |        |     |
 |[biplotEZ](problems.md#biplotez)|2.2     |      |        |1    |
 |cramR            |0.1.1   |      |        |     |
 |eoffice          |0.2.3   |      |        |     |

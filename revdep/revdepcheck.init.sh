@@ -90,7 +90,7 @@ if [[ ${#pkgs_threads[@]} -gt 0 ]]; then
 fi
 
 ## Sequential
-revdep/run.R --add "${pkgs_seq[@]}"
 if [[ ${#pkgs_seq[@]} -gt 0 ]]; then
-    NSLOTS=1 revdep/run.R
+    revdep/run.R --add "${pkgs_seq[@]}"
+    R_REVDEPCHECK_NUM_WORKERS=1 NSLOTS=1 revdep/run.R
 fi
