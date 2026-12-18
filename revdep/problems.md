@@ -1,118 +1,67 @@
-# analysisPipelines
+# BatChef (1.2.0)
 
-<details>
+* GitHub: <https://github.com/zuinelena3/BatChef>
+* Email: <mailto:elena.zuin.3@phd.unipd.it>
 
-* Version: 1.0.2
-* GitHub: https://github.com/Mu-Sigma/analysis-pipelines
-* Source code: https://github.com/cran/analysisPipelines
-* Date/Publication: 2020-06-12 08:00:02 UTC
-* Number of recursive dependencies: 125
-
-Run `revdep_details(, "analysisPipelines")` for more info
-
-</details>
+Run `revdepcheck::revdep_details(, "BatChef")` for more info
 
 ## In both
 
-*   checking package dependencies ... NOTE
-    ```
-    Packages which this enhances but not available for checking:
-      'SparkR', 'reticulate'
-    ```
+*   checking examples ... ERROR
+     ```
+     ...
+     patching file Misc/NEWS.d/next/macOS/2026-08-05-02-02-33.gh-issue-153711.pO9fFb.rst
+     patching file configure
+     patching file configure.ac
+     => ./configure --prefix=/wynton/home/cbi/hb/.pyenv/versions/3.12.3 --enable-shared --libdir=/wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib --enable-shared --enable-optimizations --with-lto
+     => make -j 48
+     => make install
+     
+     BUILD FAILED (Rocky Linux 8.10 using python-build 2.9.1-9-g2cd1a42)
+     
+     Inspect or clean up the working tree at /scratch/hb/RtmpGkyHOq/working_dir/python-build.20261218104913.891766
+     Results logged to /scratch/hb/RtmpGkyHOq/working_dir/python-build.20261218104913.891766.log
+     
+     Last 10 log lines:
+     /usr/bin/install -c -m 755 Modules/syslog.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/syslog.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/termios.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/_posixshmem.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/_multiprocessing.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/_ctypes.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/_curses.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/_curses.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/_curses_panel.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/_curses_panel.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install -c -m 755 Modules/_sqlite3.cpython-312-x86_64-linux-gnu.so /wynton/home/cbi/hb/.pyenv/versions/3.12.3/lib/python3.12/lib-dynload/_sqlite3.cpython-312-x86_64-linux-gnu.so
+     /usr/bin/install: cannot stat 'Modules/_sqlite3.cpython-312-x86_64-linux-gnu.so': No such file or directory
+     make: *** [Makefile:2083: sharedinstall] Error 1
+     Error: installation of Python 3.12.3 failed
+     Execution halted
+     ```
 
-*   checking LazyData ... NOTE
-    ```
-      'LazyData' is specified without a 'data' directory
-    ```
+*   R CMD check timed out
 
-# aroma.core
 
-<details>
+# biplotEZ (2.2)
 
-* Version: 3.2.2
-* GitHub: https://github.com/HenrikBengtsson/aroma.core
-* Source code: https://github.com/cran/aroma.core
-* Date/Publication: 2021-01-05 05:10:12 UTC
-* Number of recursive dependencies: 48
+* Email: <mailto:muvisu@sun.ac.za>
+* GitHub mirror: <https://github.com/cran/biplotEZ>
 
-Run `revdep_details(, "aroma.core")` for more info
-
-</details>
-
-## In both
-
-*   checking package dependencies ... NOTE
-    ```
-    Packages suggested but not available for checking:
-      'sfit', 'expectile', 'HaarSeg', 'mpcbs'
-    ```
-
-# eoffice
-
-<details>
-
-* Version: 0.2.1
-* GitHub: NA
-* Source code: https://github.com/cran/eoffice
-* Date/Publication: 2020-11-18 21:40:02 UTC
-* Number of recursive dependencies: 89
-
-Run `revdep_details(, "eoffice")` for more info
-
-</details>
+Run `revdepcheck::revdep_details(, "biplotEZ")` for more info
 
 ## In both
 
-*   checking LazyData ... NOTE
-    ```
-      'LazyData' is specified without a 'data' directory
-    ```
-
-# inpdfr
-
-<details>
-
-* Version: 0.1.11
-* GitHub: https://github.com/frareb/inpdfr
-* Source code: https://github.com/cran/inpdfr
-* Date/Publication: 2020-01-16 12:00:02 UTC
-* Number of recursive dependencies: 119
-
-Run `revdep_details(, "inpdfr")` for more info
-
-</details>
-
-## In both
-
-*   checking dependencies in R code ... NOTE
-    ```
-    Namespace in Imports field not imported from: ‘ca’
-      All declared Imports should be used.
-    ```
-
-# PointedSDMs
-
-<details>
-
-* Version: 1.0.6
-* GitHub: https://github.com/PhilipMostert/PointedSDMs
-* Source code: https://github.com/cran/PointedSDMs
-* Date/Publication: 2022-06-15 08:20:12 UTC
-* Number of recursive dependencies: 131
-
-Run `revdep_details(, "PointedSDMs")` for more info
-
-</details>
-
-## In both
-
-*   checking package dependencies ... NOTE
-    ```
-    Package suggested but not available for checking: ‘INLA’
-    ```
-
-*   checking Rd cross-references ... NOTE
-    ```
-    Package unavailable to check Rd xrefs: ‘INLA’
-    ```
+*   checking DESCRIPTION meta-information ... NOTE
+     ```
+       Missing dependency on R >= 4.1.0 because package code uses the pipe
+       |> or function shorthand \(...) syntax added in R 4.1.0.
+       File(s) using such syntax:
+         ‘AoD.Rd’ ‘AoD.biplot.Rd’ ‘CA.Rd’ ‘CA.biplot.Rd’ ‘CLPs.Rd’ ‘CVA.Rd’
+         ‘CVA.biplot.Rd’ ‘PCA.Rd’ ‘PCA.biplot.Rd’ ‘PCO.Rd’ ‘PCO.biplot.Rd’
+         ‘alpha.bags.Rd’ ‘axes.Rd’ ‘axes_coordinates.Rd’ ‘biplot.R’
+         ‘biplot.Rd’ ‘classification.Rd’ ‘classify.Rd’ ‘density1D.Rd’
+         ‘density2D.Rd’ ‘ellipses.Rd’ ‘fit.measures.Rd’ ‘interpolate.Rd’
+         ‘legend.type.Rd’ ‘means.Rd’ ‘newaxes.Rd’ ‘newsamples.Rd’
+         ‘plot.biplot.Rd’ ‘prediction.Rd’ ‘print.biplot.Rd’ ‘reflect.Rd’
+         ‘regress.Rd’ ‘regress.biplot.Rd’ ‘rotate.Rd’ ‘samples.Rd’
+         ‘summary.biplot.Rd’ ‘translate_axes.R’ ‘translate_axes.Rd’
+     ```
 
