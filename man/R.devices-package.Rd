@@ -32,8 +32,7 @@
 @Manual{,
   title = {R.devices: Unified Handling of Graphics Devices},
   author = {Henrik Bengtsson},
-  year = {2026},
-  note = {R package version 2.17.4-9000},
+  note = {R package version 2.17.4-9003},
   url = {https://henrikbengtsson.github.io/R.devices/},
 }
 }

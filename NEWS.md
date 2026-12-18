@@ -15,6 +15,14 @@
    must be stored under `www/`.  The default can be set via
    `devOptions("*", rootPath = "www")`.
 
+## Bug Fixes
+
+ * `devNew(type)` and `devEval(type)` did not pass all options set by
+   `devOptions(type)` to the device function for devices without their own
+   `nnn.options()` function, e.g. `devOptions("png", units = "cm", res = 300)`
+   was ignored.  Now options that are formal arguments of the device
+   function are used as defaults, unless specified explicitly.
+
 
 # Version 2.17.4 [2026-05-06]
 

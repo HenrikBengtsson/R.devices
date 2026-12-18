@@ -23,9 +23,9 @@ devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
   envir=parent.frame(), name=NULL, tags=NULL, sep=getDevOption(type, "sep",
   default = ","), ..., ext=NULL, filename=NULL, path=getDevOption(type, "path",
   default = "figures"), rootPath=getDevOption(type, "rootPath", default = NULL),
-  field=getDevOption(type, name = "field"),
-  onIncomplete=c("remove", "rename", "keep"), force=getDevOption(type, "force",
-  default = TRUE), which=dev.cur(), .exprAsIs=FALSE, .allowUnknownArgs=FALSE)
+  field=getDevOption(type, name = "field"), onIncomplete=c("remove", "rename", "keep"),
+  force=getDevOption(type, "force", default = TRUE), which=dev.cur(), .exprAsIs=FALSE,
+  .allowUnknownArgs=FALSE)
 }
 
 \arguments{
@@ -41,7 +41,7 @@ devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
     as the name with optional \code{sep}-separated tags appended.
     If \code{name} is not specified, the default is
     \code{getDevOption(type, "name", default="Rplot")}, which can be
-    set via \code{\link{devOptions}}, e.g. \code{devOptions("*", name="plot")}.
+    set via \code{\link{devOptions}}(), e.g. \code{devOptions("*", name="plot")}.
     The option value may also be a function (without arguments) that
     returns the name, e.g. one based on the current date and time.}
   \item{ext}{The filename extension of the image file generated, if any.

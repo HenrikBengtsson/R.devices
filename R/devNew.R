@@ -202,6 +202,26 @@ devNew <- function(type=getOption("device"), ..., scale=1, aspectRatio=1, par=NU
 
 
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  # Use devOptions() for arguments not specified, e.g. 'units' and 'res'
+  # for png().  Devices with their own nnn.options() function, e.g.
+  # pdf.options(), already take care of this.  To avoid passing the same
+  # argument twice, only options that are formal arguments of the device
+  # function, but not '...', are passed.  (Issue #4)
+  # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  if (is.character(type)) {
+    optsT <- getOption("devOptions", list())[[type]]
+    if (length(optsT) > 0L) {
+      fcn <- tryCatch(get(type, mode="function", inherits=TRUE), error=function(ex) NULL)
+      if (!is.null(fcn)) {
+        formalNames <- setdiff(names(formals(fcn)), c("...", "file", "filename"))
+        names <- setdiff(intersect(names(optsT), formalNames), names(args))
+        for (name in names) args[name] <- list(optsT[[name]])
+      }
+    }
+  }
+
+
+  # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   # Exclude 'file' and 'filename' arguments?
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   isInteractive <- devIsInteractive(type)
