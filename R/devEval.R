@@ -21,7 +21,12 @@
 #    devices, these optional @expression:s are only evaluated ones.}
 #   \item{envir}{The @environment where \code{expr} should be evaluated.}
 #   \item{name, tags, sep}{The fullname name of the image is specified
-#     as the name with optional \code{sep}-separated tags appended.}
+#     as the name with optional \code{sep}-separated tags appended.
+#     If \code{name} is not specified, the default is
+#     \code{getDevOption(type, "name", default="Rplot")}, which can be
+#     set via @see "devOptions", e.g. \code{devOptions("*", name="plot")}.
+#     The option value may also be a function (without arguments) that
+#     returns the name, e.g. one based on the current date and time.}
 #   \item{ext}{The filename extension of the image file generated, if any.
 #    By default, it is inferred from argument \code{type}.}
 #   \item{...}{Additional arguments passed to @see "devNew".}
@@ -273,7 +278,10 @@ devEval <- function(type=getOption("device"), expr, initially=NULL, finally=NULL
   # Default 'name' value
   if (is.null(nameOrg) && !isInteractive) {
     if (hasExpr) {
-      nameOrg <- "Rplot"; # Backward compatible
+      # Default 'name' (backward compatible default: "Rplot")
+      nameOrg <- getDevOption(type, "name", default="Rplot")
+      if (is.function(nameOrg)) nameOrg <- nameOrg()
+      nameOrg <- Arguments$getCharacter(nameOrg, length=c(1L,1L))
     } else {
       nameOrg <- devGetLabel(which)
     }

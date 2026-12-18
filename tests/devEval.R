@@ -229,6 +229,33 @@ unlink(rootPath, recursive=TRUE)
 message("*** devEval(..., rootPath) ... DONE")
 
 
+message("*** devEval() - default 'name' via devOptions() ...")
+
+path <- tempfile("defaultName")
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "Rplot.png")
+
+devOptions("*", name="myplot")
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "myplot.png")
+
+devOptions("png", name=function() "fcnplot")
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "fcnplot.png")
+
+## Explicit 'name' takes precedence
+res <- devEval("png", name="explicit", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "explicit.png")
+
+devOptions("*", name=NULL)
+devOptions("png", name=NULL)
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "Rplot.png")
+unlink(path, recursive=TRUE)
+
+message("*** devEval() - default 'name' via devOptions() ... DONE")
+
+
 # Sanity checks
 print(devList())
 stopifnot(length(devList()) == 0L)

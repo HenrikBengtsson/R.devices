@@ -2,6 +2,11 @@
 
 ## New Features
 
+ * The default image name used by `devEval()` and `toNNN()` when `name`
+   is not specified, which is `"Rplot"`, can now be customized via
+   `devOptions()`, e.g. `devOptions("*", name = "plot")`.  The value can
+   also be a function, e.g. `name = function() format(Sys.time(), "Rplots-%Y%m%d-%H%M%S")`.
+
  * Add argument `rootPath` to `devEval()`, and thus also `toPNG()` etc.
    If specified, image files are written to `file.path(rootPath, path)`,
    while the pathname of the returned product remains relative to

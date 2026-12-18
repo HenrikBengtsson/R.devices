@@ -38,7 +38,12 @@ devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
    devices, these optional \code{\link[base]{expression}}:s are only evaluated ones.}
   \item{envir}{The \code{\link[base]{environment}} where \code{expr} should be evaluated.}
   \item{name, tags, sep}{The fullname name of the image is specified
-    as the name with optional \code{sep}-separated tags appended.}
+    as the name with optional \code{sep}-separated tags appended.
+    If \code{name} is not specified, the default is
+    \code{getDevOption(type, "name", default="Rplot")}, which can be
+    set via \code{\link{devOptions}}, e.g. \code{devOptions("*", name="plot")}.
+    The option value may also be a function (without arguments) that
+    returns the name, e.g. one based on the current date and time.}
   \item{ext}{The filename extension of the image file generated, if any.
    By default, it is inferred from argument \code{type}.}
   \item{...}{Additional arguments passed to \code{\link{devNew}}().}
