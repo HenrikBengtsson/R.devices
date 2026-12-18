@@ -1,0 +1,17 @@
+url: https://henrikbengtsson.github.io/R.devices/
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, cran, github, lightswitch]
+  components:
+    news:
+      text: News
+      href: news/index.html
+    cran:
+      icon: fab fa-r-project
+      href: https://cloud.r-project.org/package=R.devices
+
+template:
+  bootstrap: 5
+  light-switch: true
