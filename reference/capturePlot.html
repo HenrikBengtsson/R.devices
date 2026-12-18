@@ -18,7 +18,7 @@ This feature is only supported in R (&amp;gt;= 3.3.0)."><!-- mathjax --><script 
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">R.devices</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.17.4-9000</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.17.4-9004</span>
       </span>
     </div>
 
@@ -152,7 +152,7 @@ This feature is only supported in R (&amp;gt;= 3.3.0)."><!-- mathjax --><script 
 <span class="r-in"><span><span class="fu">R.devices</span><span class="fu">::</span><span class="fu"><a href="devOptions.html">devOptions</a></span><span class="op">(</span><span class="st">"*"</span>, path<span class="op">=</span><span class="va">oopts</span><span class="op">$</span><span class="va">path</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co">## if (getRversion() &gt;= "3.3.0")</span></span></span>
 <span class="r-plt img"><img src="capturePlot-1.png" alt="" width="700" height="433"></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (ext == "nulldev") {    pathname &lt;- nullfile()} else {    if (is.null(filename)) {        filename &lt;- sprintf("%s.%s", fullname, ext)    }    pathname &lt;- Arguments$getWritablePathname(filename, path = path)}:</span> missing value where TRUE/FALSE needed</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (ext == "nulldev") {    pathname &lt;- nullfile()} else {    if (is.null(filename)) {        filename &lt;- sprintf("%s.%s", fullname, ext)    }    if (length(rootPath) &gt; 0L &amp;&amp; !is.na(rootPath) &amp;&amp; nzchar(rootPath)) {        rootPath &lt;- Arguments$getCharacter(rootPath, length = c(1L,             1L))        fullpath &lt;- if (is.null(path) || !nzchar(path))             rootPath        else file.path(rootPath, path)        pathname &lt;- Arguments$getWritablePathname(filename, path = fullpath)        pathnameProduct &lt;- if (is.null(path) || !nzchar(path))             filename        else file.path(path, filename)    }    else {        rootPath &lt;- NULL        pathname &lt;- Arguments$getWritablePathname(filename, path = path)    }}:</span> missing value where TRUE/FALSE needed</span>
 </code></pre></div>
     </div>
   </div>
@@ -167,7 +167,7 @@ This feature is only supported in R (&amp;gt;= 3.3.0)."><!-- mathjax --><script 
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9007.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9009.</p>
 </div>
 
       </footer></div>

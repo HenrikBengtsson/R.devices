@@ -33,7 +33,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">R.devices</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.17.4-9000</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.17.4-9004</span>
       </span>
     </div>
 
@@ -82,17 +82,36 @@
 <div class="section level1">
 <div class="page-header"><h1 id="rdevices-unified-handling-of-graphics-devices">R.devices: Unified Handling of Graphics Devices<a class="anchor" aria-label="anchor" href="#rdevices-unified-handling-of-graphics-devices"></a>
 </h1></div>
+<p>The R.devices package provides a unified way to create plots and image files, regardless of output format (EPS, PDF, PNG, SVG, TIFF, WMF, etc.). Switching format requires minimal changes in your code, and default device options, scales, and aspect ratios are controlled in the same way across all device types. It is ideal for large-scale batch processing, because it never leaves open graphics devices or incomplete image files behind, even on errors or user interrupts.</p>
+<div class="section level2">
+<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+</h2>
+<p>Plot to a PNG file (<code>figures/foo.png</code>), and make sure the device is closed afterward, even if the plot code fails:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://henrikbengtsson.github.io/R.devices/" class="external-link">R.devices</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/toNNN.html">toPNG</a></span><span class="op">(</span><span class="st">"foo"</span>, path <span class="op">=</span> <span class="st">"figures"</span>, aspectRatio <span class="op">=</span> <span class="fl">0.7</span>, <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<p>To get a PDF instead, use <code><a href="reference/toNNN.html">toPDF()</a></code>, or specify the format by name:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/devEval.html">devEval</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"png"</span>, <span class="st">"pdf"</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"foo"</span>, path <span class="op">=</span> <span class="st">"figures"</span>, <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<p>Default device options can be set once, and apply to all devices of that type:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/devOptions.html">devOptions</a></span><span class="op">(</span><span class="st">"png"</span>, width <span class="op">=</span> <span class="fl">480</span>, height <span class="op">=</span> <span class="fl">480</span><span class="op">)</span></span></code></pre></div>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <p>R package R.devices is available on <a href="https://cran.r-project.org/package=R.devices" class="external-link">CRAN</a> and can be installed in R as:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"R.devices"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="pre-release-version">Pre-release version<a class="anchor" aria-label="anchor" href="#pre-release-version"></a>
 </h3>
 <p>To install the pre-release version that is available in Git branch <code>develop</code> on GitHub, use:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"HenrikBengtsson/R.devices"</span>, ref<span class="op">=</span><span class="st">"develop"</span><span class="op">)</span></span></code></pre></div>
 <p>This will install the package from source.</p>
 </div>
@@ -118,6 +137,12 @@
 </ul>
 </div>
 
+<div class="community">
+<h2 data-toc-skip>Community</h2>
+<ul class="list-unstyled">
+<li><a href="CONTRIBUTING.html">Contributing guide</a></li>
+</ul>
+</div>
 
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
@@ -153,7 +178,7 @@
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9007.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9009.</p>
 </div>
 
       </footer>
