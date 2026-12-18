@@ -6,11 +6,11 @@ jobs:
   R-CMD-check:
     if: "! contains(github.event.head_commit.message, '[ci skip]')"    
 
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }}) ${{ matrix.config.label }}
 
     strategy:
       fail-fast: false
@@ -21,7 +21,8 @@ jobs:
           - {os: windows-latest, r: 'oldrel'   }
           - {os: macOS-latest,   r: 'release'  }
           - {os: ubuntu-latest,  r: 'devel'    }
-          - {os: ubuntu-latest,  r: 'release'  }
+          - {os: ubuntu-latest,  r: 'release', label: 'w/ all suggests'  }
+          - {os: ubuntu-latest,  r: 'release', without_suggests: true, label: 'w/out suggests' }
           - {os: ubuntu-latest,  r: 'oldrel'   }
           - {os: ubuntu-latest,  r: '4.1'      }
  
@@ -34,13 +35,16 @@ jobs:
       ## R CMD check
       _R_CHECK_CRAN_INCOMING_: false
       _R_CHECK_MATRIX_DATA_: true
-      _R_CHECK_SUGGESTS_ONLY_: true
+      _R_CHECK_SUGGESTS_ONLY_: ${{ matrix.config.without_suggests && 'true' || 'false' }}
+      _R_CHECK_FORCE_SUGGESTS_: ${{ matrix.config.without_suggests && 'false' || 'true' }}
       _R_CHECK_THINGS_IN_TEMP_DIR_: true
       _R_CHECK_TESTS_NLINES_: 300
+      _R_CHECK_TESTS_ELAPSED_THRESHOLD_: 0
       RCMDCHECK_ERROR_ON: note
-      
+      NOT_CRAN: true
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - uses: r-lib/actions/setup-tinytex@v2
       - run: tlmgr --version
@@ -106,7 +110,7 @@ jobs:
 
       - name: Upload check results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ runner.os }}-r${{ matrix.config.r }}-results
+          name: ${{ runner.os }}-r${{ matrix.config.r }}${{ matrix.config.without_suggests && '-nosuggests' || '' }}-results
           path: check
