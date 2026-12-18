@@ -36,6 +36,12 @@
   options that are formal arguments of the device function are used as
   defaults, unless specified explicitly.
 
+- `.devTypeName()` now looks for an exact device-type name before
+  treating the type as a regular expression. This avoids infinite
+  recursion in `devOptions("*")` at load time with R-devel, where an
+  update of the regular-expression library made `"^*$"` match every
+  string. Thanks to Kevin Ushey for the PR.
+
 ## Version 2.17.4
 
 CRAN release: 2026-05-09

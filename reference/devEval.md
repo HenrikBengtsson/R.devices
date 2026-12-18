@@ -147,7 +147,7 @@ res <- devEval("{png}", name="MyPlot", tags=c("10", "rnd"), aspectRatio=0.7, {
   plot(1:10)
 })
 print(res$pathname)
-#> [1] "../../../../RtmpQFPYkO/figures/MyPlot,10,rnd.png"
+#> [1] "../../../../Rtmp7Rg8A1/figures/MyPlot,10,rnd.png"
 # [1] "figures/MyPlot,10,rnd.png"
 
 str(res$dataURI)
@@ -159,7 +159,7 @@ res <- devEval("pdf", name="MyPlot", tags=c("10", "rnd"), aspectRatio=0.7, {
   plot(1:10)
 })
 print(res$pathname)
-#> [1] "../../../../RtmpQFPYkO/figures/MyPlot,10,rnd.pdf"
+#> [1] "../../../../Rtmp7Rg8A1/figures/MyPlot,10,rnd.pdf"
 # [1] "figures/MyPlot,10,rnd.pdf"
 
 
@@ -168,6 +168,6 @@ res <- devEval("eps", name="MyPlot", tags=c("10", "rnd"), aspectRatio=0.7, {
   plot(1:10)
 })
 print(res$pathname)
-#> [1] "../../../../RtmpQFPYkO/figures/MyPlot,10,rnd.eps"
+#> [1] "../../../../Rtmp7Rg8A1/figures/MyPlot,10,rnd.eps"
 # [1] "figures/MyPlot,10,rnd.eps"
 ```

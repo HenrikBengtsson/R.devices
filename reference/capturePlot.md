@@ -75,7 +75,7 @@ is used.
 
 \[1\] Paul Murrell et al., *Recording and Replaying the Graphics Engine
 Display List*, December 2015.
-<https://www.stat.auckland.ac.nz/~paul/Reports/DisplayList/dl-record.html>\
+<https://stattech.wordpress.fos.auckland.ac.nz/2015/12/21/2015-07-recording-and-replaying-the-graphics-engine-display-list/>\
 
 ## Examples
 
