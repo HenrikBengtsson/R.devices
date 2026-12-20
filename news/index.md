@@ -2,6 +2,10 @@
 
 ## Version (development version)
 
+- …
+
+## Version 2.18.0
+
 ### New Features
 
 - The default image name used by
