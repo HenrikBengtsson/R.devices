@@ -1,5 +1,6 @@
 Package: R.devices
-Version: 2.17.4
+Version: 2.18.0
+Title: Unified Handling of Graphics Devices
 Depends:
     R (>= 2.14.0)
 Imports:
@@ -13,11 +14,11 @@ Suggests:
     Cairo (>= 1.5-9),
     R.rsp
 VignetteBuilder: R.rsp
-Authors@R: c(person("Henrik", "Bengtsson", role=c("aut", "cre", "cph"),
-                                          email = "henrikb@braju.com"))
-Author: Henrik Bengtsson [aut, cre, cph]
-Maintainer: Henrik Bengtsson <henrikb@braju.com>
-Title: Unified Handling of Graphics Devices
+Authors@R: c(person(
+  "Henrik", "Bengtsson",
+  role=c("aut", "cre", "cph"),
+  email = "henrikb@braju.com",
+  comment = c(ORCID = "0000-0002-7579-5165")))
 Description: Functions for creating plots and image files in a unified way
     regardless of output format (EPS, PDF, PNG, SVG, TIFF, WMF, etc.). Default
     device options as well as scales and aspect ratios are controlled in a uniform
@@ -28,5 +29,6 @@ Description: Functions for creating plots and image files in a unified way
 License: LGPL (>= 2.1)
 URL: https://henrikbengtsson.github.io/R.devices/, https://github.com/HenrikBengtsson/R.devices
 BugReports: https://github.com/HenrikBengtsson/R.devices/issues
+Language: en-US
+Encoding: UTF-8
 LazyLoad: TRUE
-Config/roxygen2/version: 8.0.0

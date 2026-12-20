@@ -201,6 +201,60 @@ if (wasInteractiveOpened) devOff()
 message("*** devEval(<default>) ... DONE")
 
 
+message("*** devEval(..., rootPath) ...")
+
+rootPath <- tempfile("rootPath")
+res <- devEval("png", name="foo", path="figures", rootPath=rootPath, {
+  plot(1:10)
+})
+print(res)
+stopifnot(
+  res$pathname == "figures/foo.png",
+  utils::file_test("-f", file.path(rootPath, "figures", "foo.png")),
+  !utils::file_test("-f", file.path("figures", "foo.png"))
+)
+
+## Default via devOptions()
+devOptions("*", rootPath=rootPath)
+res <- toPNG("bar", path="figs", {
+  plot(1:10)
+})
+stopifnot(
+  res$pathname == "figs/bar.png",
+  utils::file_test("-f", file.path(rootPath, "figs", "bar.png"))
+)
+devOptions("*", rootPath=NULL)
+unlink(rootPath, recursive=TRUE)
+
+message("*** devEval(..., rootPath) ... DONE")
+
+
+message("*** devEval() - default 'name' via devOptions() ...")
+
+path <- tempfile("defaultName")
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "Rplot.png")
+
+devOptions("*", name="myplot")
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "myplot.png")
+
+devOptions("png", name=function() "fcnplot")
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "fcnplot.png")
+
+## Explicit 'name' takes precedence
+res <- devEval("png", name="explicit", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "explicit.png")
+
+devOptions("*", name=NULL)
+devOptions("png", name=NULL)
+res <- devEval("png", path=path, { plot(1:10) })
+stopifnot(basename(res$pathname) == "Rplot.png")
+unlink(path, recursive=TRUE)
+
+message("*** devEval() - default 'name' via devOptions() ... DONE")
+
 
 # Sanity checks
 print(devList())

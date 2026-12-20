@@ -22,9 +22,10 @@
 devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
   envir=parent.frame(), name=NULL, tags=NULL, sep=getDevOption(type, "sep",
   default = ","), ..., ext=NULL, filename=NULL, path=getDevOption(type, "path",
-  default = "figures"), field=getDevOption(type, name = "field"),
-  onIncomplete=c("remove", "rename", "keep"), force=getDevOption(type, "force",
-  default = TRUE), which=dev.cur(), .exprAsIs=FALSE, .allowUnknownArgs=FALSE)
+  default = "figures"), rootPath=getDevOption(type, "rootPath", default = NULL),
+  field=getDevOption(type, name = "field"), onIncomplete=c("remove", "rename", "keep"),
+  force=getDevOption(type, "force", default = TRUE), which=dev.cur(), .exprAsIs=FALSE,
+  .allowUnknownArgs=FALSE)
 }
 
 \arguments{
@@ -37,7 +38,12 @@ devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
    devices, these optional \code{\link[base]{expression}}:s are only evaluated ones.}
   \item{envir}{The \code{\link[base]{environment}} where \code{expr} should be evaluated.}
   \item{name, tags, sep}{The fullname name of the image is specified
-    as the name with optional \code{sep}-separated tags appended.}
+    as the name with optional \code{sep}-separated tags appended.
+    If \code{name} is not specified, the default is
+    \code{getDevOption(type, "name", default="Rplot")}, which can be
+    set via \code{\link{devOptions}}(), e.g. \code{devOptions("*", name="plot")}.
+    The option value may also be a function (without arguments) that
+    returns the name, e.g. one based on the current date and time.}
   \item{ext}{The filename extension of the image file generated, if any.
    By default, it is inferred from argument \code{type}.}
   \item{...}{Additional arguments passed to \code{\link{devNew}}().}
@@ -45,6 +51,12 @@ devEval(type=getOption("device"), expr, initially=NULL, finally=NULL,
    By default, it is composed of arguments \code{name}, \code{tags},
    \code{sep}, and \code{ext}.  See also below.}
   \item{path}{The directory where then image should be saved, if any.}
+  \item{rootPath}{An optional root directory that \code{path} is relative
+    to.  The image file is written to \code{file.path(rootPath, path)},
+    but the pathname of the returned product remains relative to
+    \code{rootPath}, i.e. it is \code{file.path(path, filename)}.
+    This is useful when the image should be referred to by a relative
+    URL, e.g. images in a Shiny app's \file{www/} directory.}
   \item{field}{An optional \code{\link[base]{character}} string specifying a specific
     field of the named result \code{\link[base]{list}} to be returned.}
   \item{onIncomplete}{A \code{\link[base]{character}} string specifying what to do with

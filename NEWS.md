@@ -1,4 +1,38 @@
-# Version 2.17.3 [2026-05-06]
+# Version 2.18.0 [2026-12-18]
+
+## New Features
+
+ * The default image name used by `devEval()` and `toNNN()` when
+   `name` is not specified, which is `"Rplot"`, can now be customized
+   via `devOptions()`, e.g. `devOptions("*", name = "plot")`.  The
+   value can also be a function, e.g. `name = function()
+   format(Sys.time(), "Rplots-%Y%m%d-%H%M%S")`.
+
+ * Add argument `rootPath` to `devEval()`, and thus also `toPNG()`
+   etc.  If specified, image files are written to `file.path(rootPath,
+   path)`, while the pathname of the returned product remains relative
+   to `rootPath`, i.e. `file.path(path, filename)`.  This makes it
+   possible to use the output as-is in, for instance, Shiny apps where
+   images must be stored under `www/`.  The default can be set via
+   `devOptions("*", rootPath = "www")`.
+
+## Bug Fixes
+
+ * `devNew(type)` and `devEval(type)` did not pass all options set by
+   `devOptions(type)` to the device function for devices without their
+   own `nnn.options()` function, e.g. `devOptions("png", units = "cm",
+   res = 300)` was ignored.  Now options that are formal arguments of
+   the device function are used as defaults, unless specified
+   explicitly.
+
+ * `.devTypeName()` now looks for an exact device-type name before
+   treating the type as a regular expression. This avoids infinite
+   recursion in `devOptions("*")` at load time with R-devel, where an
+   update of the regular-expression library made `"^*$"` match every
+   string.  Thanks to Kevin Ushey for the PR.
+
+
+# Version 2.17.4 [2026-05-06]
 
 ## Bug Fixes
 

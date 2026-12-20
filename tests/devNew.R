@@ -118,4 +118,32 @@ str(idx3)
 
 message("*** devDone() ... DONE")
 
+message("*** devNew() - devOptions() without nnn.options() ...")
+
+## Options such as 'units' and 'res' for png() must be passed on
+pngDim <- function(file) {
+  bfr <- readBin(file, what="raw", n=24L)
+  as.integer(c(sum(as.integer(bfr[17:20]) * 256^(3:0)),
+               sum(as.integer(bfr[21:24]) * 256^(3:0))))
+}
+
+path <- tempfile("devNew")
+devOptions("png", width=4, height=3, units="in", res=100)
+res <- devEval("png", name="opts", path=path, aspectRatio=NULL, { plot(1:10) })
+print(pngDim(res$pathname))
+stopifnot(identical(pngDim(res$pathname), c(400L, 300L)))
+
+## ...but arguments specified explicitly take precedence
+res <- devEval("png", name="explicit", path=path, aspectRatio=NULL, width=8, { plot(1:10) })
+stopifnot(identical(pngDim(res$pathname), c(800L, 300L)))
+
+## ...also when the device is specified as a function
+res <- devEval(grDevices::png, name="fcn", path=path, aspectRatio=NULL, { plot(1:10) })
+stopifnot(identical(pngDim(res$pathname), c(400L, 300L)))
+
+devOptions("png", reset=TRUE)
+unlink(path, recursive=TRUE)
+
+message("*** devNew() - devOptions() without nnn.options() ... DONE")
+
 message("*** devNew() ... DONE")
