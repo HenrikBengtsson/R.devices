@@ -1,5 +1,5 @@
 Package: R.devices
-Version: 2.18.0
+Version: 2.18.0-9000
 Title: Unified Handling of Graphics Devices
 Depends:
     R (>= 2.14.0)
